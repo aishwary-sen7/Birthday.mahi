@@ -420,17 +420,20 @@ p {
   border: 0;
 }
 
-/* MOUNTAIN REVEAL */
+
+/* =========================
+   MOUNTAIN SLIDE — FIXED
+========================= */
 
 .mountain-slide {
   position: relative;
-  display: block;
-  isolation: isolate;
   overflow: hidden;
   border-radius: 5px;
+  isolation: isolate;
   background: #07101f;
 }
 
+/* Full-screen mountain photograph */
 .mountain-background {
   position: absolute;
   inset: 0;
@@ -438,36 +441,49 @@ p {
   overflow: hidden;
 }
 
+.mountain-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .mountain-background::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(4, 9, 20, .78), rgba(4, 9, 20, .08)),
-    linear-gradient(0deg, rgba(4, 9, 20, .45), transparent 60%);
+    linear-gradient(
+      90deg,
+      rgba(4, 9, 20, .78),
+      rgba(4, 9, 20, .12)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(4, 9, 20, .55),
+      transparent 65%
+    );
 }
 
-.mountain-photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
+/* Initial mountain message */
 .mountain-copy {
   position: absolute;
   z-index: 3;
   left: 8%;
   top: 50%;
   transform: translateY(-50%);
-  width: min(80%, 480px);
-  transition: opacity .5s ease, transform .8s ease;
+  max-width: 480px;
+  transition: opacity .6s ease, transform .8s ease;
 }
 
 .mountain-copy p:not(.eyebrow) {
   margin-top: 10px;
 }
 
+/* Message revealed after the shutters open */
 .mountain-reveal-message {
   position: absolute;
   z-index: 2;
@@ -478,9 +494,9 @@ p {
   align-items: center;
   text-align: center;
   padding: 25px;
-  background: rgba(5, 11, 23, .3);
+  background: rgba(5, 11, 23, .25);
   opacity: 0;
-  transition: opacity .9s ease 1s;
+  transition: opacity .9s ease 1.3s;
   pointer-events: none;
 }
 
@@ -494,6 +510,7 @@ p {
   text-shadow: 0 2px 15px #000;
 }
 
+/* Two shutters begin outside the screen */
 .mountain-shutter {
   position: absolute;
   top: 0;
@@ -502,7 +519,6 @@ p {
   z-index: 4;
   background: #07101f;
   pointer-events: none;
-  transition: transform 1.6s cubic-bezier(.7, 0, .2, 1);
 }
 
 .mountain-shutter-left {
@@ -515,11 +531,40 @@ p {
   transform: translateX(100%);
 }
 
-.mountain-slide.opened .mountain-shutter-left,
-.mountain-slide.opened .mountain-shutter-right {
-  transform: translateX(0);
+/* On click: shutters close briefly, then open outward */
+.mountain-slide.opened .mountain-shutter-left {
+  animation: mountainOpenLeft 3.2s cubic-bezier(.7, 0, .2, 1) forwards;
 }
 
+.mountain-slide.opened .mountain-shutter-right {
+  animation: mountainOpenRight 3.2s cubic-bezier(.7, 0, .2, 1) forwards;
+}
+
+@keyframes mountainOpenLeft {
+  0% {
+    transform: translateX(-100%);
+  }
+  40% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes mountainOpenRight {
+  0% {
+    transform: translateX(100%);
+  }
+  40% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Hide the original text and reveal the wish */
 .mountain-slide.opened .mountain-copy {
   opacity: 0;
   transform: translateY(-45%);
@@ -528,6 +573,7 @@ p {
 .mountain-slide.opened .mountain-reveal-message {
   opacity: 1;
 }
+
 
 /* SECRET MESSAGE */
 
