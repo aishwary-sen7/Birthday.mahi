@@ -4,187 +4,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>A Little World of Mahi</title>
+  <meta name="theme-color" content="#080b16">
+  <title>A Little World for Mahi ✦</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="progress"><span id="progressBar"></span></div>
+  <div class="sky">
+    <div class="stars"></div>
+    <div class="milky-way"></div>
+    <div class="mountain mountain-back"></div>
+    <div class="mountain mountain-front"></div>
+  </div>
 
-  <main>
+  <header class="topbar">
+    <span>A LITTLE WORLD FOR MAHI</span>
+    <span id="counter">01 / 07</span>
+  </header>
 
-    <!-- INTRO -->
-    <section class="screen active" id="intro">
-      <div class="intro-content">
-        <p class="eyebrow">A LITTLE SOMETHING FOR</p>
-        <h1>MAHI<span>.</span></h1>
-        <p class="intro-sub">A small world, made just for you.</p>
-        <button class="main-btn" onclick="goTo('kinder')">
-          Enter your little world <span>↗</span>
-        </button>
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: WELCOME -->
+    <section class="slide active" data-title="Welcome">
+      <div class="content center">
+        <p class="eyebrow">A small universe, made for one person</p>
+        <h1>Hey, <em>Mahi.</em></h1>
+        <p class="intro-text">
+          Tonight, the stars have something to tell you.
+          And I made a little place for you to discover it.
+        </p>
+        <button class="primary-btn next-btn">Enter your little world <span>✦</span></button>
+        <p class="tiny-note">Best explored slowly, one surprise at a time.</p>
       </div>
-      <div class="intro-glow"></div>
-      <span class="signature">Aishwary ✦</span>
     </section>
 
-    <!-- KINDER JOY -->
-    <section class="screen" id="kinder">
-      <div class="section-heading">
-        <p class="eyebrow">A LITTLE SURPRISE</p>
-        <h2>Something to <em>unwrap.</em></h2>
-        <p>Because some surprises are better when opened yourself.</p>
-      </div>
+    <!-- SLIDE 2: KINDER JOY -->
+    <section class="slide" data-title="A Sweet Surprise">
+      <div class="content center">
+        <p class="eyebrow">A little sweetness</p>
+        <h2>Something <em>you love.</em></h2>
+        <p class="description">
+          Well, a birthday without a little Kinder Joy?
+          That simply wouldn't be right.
+        </p>
 
-      <div class="kinder-area">
-        <div class="kinder-egg" id="kinderEgg">
-          <div class="egg-top">
-            <span class="kinder-brand">kinder</span>
-            <span class="egg-small">JOY</span>
-            <span class="egg-shine"></span>
-          </div>
-          <div class="egg-bottom">
-            <span class="egg-bottom-text">A LITTLE JOY</span>
-          </div>
-        </div>
-        <p class="hint" id="kinderHint">Tap the egg to open your surprise</p>
-      </div>
-
-      <div class="reveal-message" id="kinderMessage">
-        <span class="tiny-star">✦</span>
-        <h3>A little joy, for a person who brings plenty of it.</h3>
-        <p>Happy birthday, Mahi. I hope today gives you a hundred little reasons to smile.</p>
-      </div>
-
-      <button class="next-btn" onclick="goTo('vinyl')">There's more <span>→</span></button>
-      <span class="signature">Aishwary ✦</span>
-    </section>
-
-    <!-- VINYL -->
-    <section class="screen" id="vinyl">
-      <div class="section-heading">
-        <p class="eyebrow">SIDE A · A SONG FOR YOU</p>
-        <h2>Press play. <em>Take a moment.</em></h2>
-        <p>Every birthday deserves a soundtrack.</p>
-      </div>
-
-      <div class="turntable">
-        <div class="turntable-body">
-          <div class="record" id="record">
-            <div class="record-grooves"></div>
-            <div class="record-label">
-              <span>FOR</span>
-              <strong>MAHI</strong>
-              <small>✦ BIRTHDAY EDITION ✦</small>
+        <div class="kinder-scene">
+          <div class="kinder-egg" id="kinder">
+            <div class="egg-top">
+              <span>KINDER</span>
+              <small>JOY</small>
             </div>
+            <div class="egg-bottom"></div>
+            <div class="egg-seam"></div>
           </div>
-          <div class="tonearm" id="tonearm">
-            <div class="tonearm-head"></div>
-          </div>
-          <div class="turntable-light"></div>
+          <p class="interaction-hint" id="kinder-hint">Tap the egg to open it</p>
+        </div>
+
+        <div class="reveal-message hidden" id="kinder-message">
+          <h3>A little surprise for you ♡</h3>
+          <p>Some people make ordinary days feel special. You're one of them.</p>
         </div>
       </div>
-
-      <button class="main-btn play-btn" id="playButton">
-        <span id="playText">Play her song</span> <span>▶</span>
-      </button>
-
-      <div class="music-player" id="musicPlayer">
-        <iframe
-          id="youtubePlayer"
-          src=""
-          title="Mahi's birthday song"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <p class="music-note">The music will play right here, inside your little world.</p>
-
-      <button class="next-btn" onclick="goTo('rasmalai')">Save some room for dessert <span>→</span></button>
-      <span class="signature">Aishwary ✦</span>
     </section>
 
-    <!-- RASMALAI -->
-    <section class="screen" id="rasmalai">
-      <div class="section-heading">
-        <p class="eyebrow">A SWEET LITTLE PAUSE</p>
-        <h2>Made of <em>sweetness.</em></h2>
-        <p>Well, we couldn't leave out your favourite dessert.</p>
-      </div>
+    <!-- SLIDE 3: VINYL -->
+    <section class="slide" data-title="A Song for You">
+      <div class="content center">
+        <p class="eyebrow">Every memory has a soundtrack</p>
+        <h2>Press play, <em>please.</em></h2>
+        <p class="description">
+          A song I wanted to put in your little world.
+        </p>
 
-      <div class="dessert-area" id="dessert">
-        <div class="bowl">
-          <div class="cream">
-            <div class="rasmalai-piece piece-one"></div>
-            <div class="rasmalai-piece piece-two"></div>
-            <div class="pistachio p1"></div>
-            <div class="pistachio p2"></div>
-            <div class="saffron s1"></div>
-            <div class="saffron s2"></div>
+        <div class="vinyl-scene">
+          <div class="vinyl" id="vinyl">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">M</div>
           </div>
-          <div class="bowl-rim"></div>
-          <div class="bowl-base"></div>
+          <button class="primary-btn" id="play-record">Play the song ♫</button>
         </div>
-        <p class="hint">Tap the bowl for a little sweetness</p>
-      </div>
 
-      <div class="dessert-message" id="dessertMessage">
-        <h3>Life should always have a little extra sweetness.</h3>
-        <p>And your birthday should definitely come with unlimited rasmalai. No arguments.</p>
+        <div class="youtube-wrap">
+          <iframe
+            id="youtube-player"
+            src="https://www.youtube-nocookie.com/embed/T9RQrpuPt6o?enablejsapi=1"
+            title="A song for Mahi"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="tiny-note">Use the player controls to listen.</p>
       </div>
-
-      <button class="next-btn" onclick="goTo('mountains')">One last surprise <span>→</span></button>
-      <span class="signature">Aishwary ✦</span>
     </section>
 
-    <!-- MOUNTAINS -->
-    <section class="screen mountain-screen" id="mountains">
-      <div class="mountain-intro">
-        <p class="eyebrow">A PLACE YOU'D LOVE</p>
-        <h2>Somewhere between<br>the clouds and <em>the mountains.</em></h2>
-        <p>There's a little message waiting beyond the view.</p>
-        <button class="main-btn" id="mountainButton">Reveal it <span>↗</span></button>
-      </div>
+    <!-- SLIDE 4: RASMALAI -->
+    <section class="slide" data-title="A Sweet Note">
+      <div class="content center">
+        <p class="eyebrow">A dessert-sized surprise</p>
+        <h2>Rasmalai <em>time.</em></h2>
+        <p class="description">
+          I couldn't send the actual bowl through a screen.
+          So here's the next best thing.
+        </p>
 
-      <div class="mountain-scene" id="mountainScene">
-        <div class="mountain-photo"></div>
-        <div class="mountain-overlay"></div>
-        <div class="mountain-left"></div>
-        <div class="mountain-right"></div>
-        <div class="mountain-message">
-          <p class="eyebrow">A WISH FOR YOU</p>
-          <h2>May life take you<br>to beautiful places.</h2>
-          <p>May you find the kind of peace that feels like a mountain morning, the kind of happiness that stays, and countless reasons to look forward to tomorrow.</p>
-          <span>Keep exploring, Mahi. ✦</span>
+        <div class="dessert-scene">
+          <button class="rasmalai-bowl" id="rasmalai" aria-label="Reveal your message">
+            <span class="bowl-rim"></span>
+            <span class="cream"></span>
+            <span class="sweet sweet-one"></span>
+            <span class="sweet sweet-two"></span>
+            <span class="pistachio">✦</span>
+          </button>
+          <p class="interaction-hint" id="rasmalai-hint">Tap the bowl for your message</p>
+        </div>
+
+        <div class="reveal-message hidden" id="rasmalai-message">
+          <h3>One sweet reminder ♡</h3>
+          <p>Never forget how much happiness you bring into the little moments.</p>
         </div>
       </div>
-      <button class="next-btn mountain-next" onclick="goTo('final')">A final note <span>→</span></button>
-      <span class="signature">Aishwary ✦</span>
     </section>
 
-    <!-- FINAL -->
-    <section class="screen" id="final">
-      <div class="final-content">
-        <p class="eyebrow">HAPPY BIRTHDAY, MAHI</p>
-        <h2>Here's to <em>you.</em></h2>
-        <div class="letter">
-          <p>Dear Mahi,</p>
-          <p>I hope this new year of your life brings you wonderful memories, unexpected adventures, peaceful days and all the happiness you deserve.</p>
-          <p>Never stop being your funny, thoughtful, strong and wonderfully unique self. Keep finding reasons to laugh, keep enjoying the little things, and keep dreaming about all those beautiful places you want to visit.</p>
-          <p>I'm glad to have you in my life. I hope this little surprise makes your day a bit more special.</p>
-          <p>Have the happiest birthday. You deserve a lovely one.</p>
-          <p class="letter-sign">— Aishwary ♡</p>
+    <!-- SLIDE 5: MOUNTAIN REVEAL -->
+    <section class="slide" data-title="A Mountain Wish">
+      <div class="content center">
+        <p class="eyebrow">Somewhere between the stars and mountains</p>
+        <h2>A view worth <em>waiting for.</em></h2>
+        <p class="description">Move the mountains and discover your wish.</p>
+
+        <div class="mountain-reveal" id="mountain-reveal">
+          <div class="reveal-mountain left"></div>
+          <div class="reveal-mountain right"></div>
+          <div class="mountain-message">
+            <span>✦</span>
+            <h3>May life take you</h3>
+            <p>to places that make your heart feel at home.</p>
+          </div>
         </div>
-        <button class="main-btn" onclick="restart()">Experience it again ↺</button>
+
+        <button class="primary-btn" id="mountain-button">Reveal the view</button>
       </div>
-      <span class="signature">Aishwary ✦</span>
+    </section>
+
+    <!-- SLIDE 6: SECRET CODE -->
+    <section class="slide" data-title="Secret Access">
+      <div class="content center">
+        <p class="eyebrow">A little mystery awaits</p>
+        <h2>A message only <em>you</em> can unlock.</h2>
+        <p class="description">
+          Somewhere outside this little world, there's a code waiting for you.
+          Enter it here.
+        </p>
+
+        <div class="secret-panel">
+          <div class="lock-icon">✧</div>
+          <label for="secret-code">YOUR SECRET CODE</label>
+          <input
+            id="secret-code"
+            type="text"
+            placeholder="Enter your code"
+            autocomplete="off"
+            maxlength="30"
+          >
+          <button class="primary-btn" id="unlock-button">Unlock message</button>
+          <p id="code-feedback" aria-live="polite"></p>
+          <div class="secret-message hidden" id="secret-message">
+            <h3>You've found it!</h3>
+            <p id="secret-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: FINAL LETTER -->
+    <section class="slide" data-title="The Birthday Letter">
+      <div class="content center">
+        <p class="eyebrow">One last thing</p>
+        <h2>To <em>Mahi.</em></h2>
+
+        <div class="birthday-letter">
+          <p class="handwriting">Dear Mahi,</p>
+          <p>
+            Happy Birthday! I hope this new chapter brings you countless
+            reasons to smile, wonderful places to discover, and people who
+            appreciate the person you are.
+          </p>
+          <p>
+            Keep being curious, keep laughing, and never stop finding magic
+            in ordinary things.
+          </p>
+          <p>
+            I hope this little corner of the internet made your day
+            a little more special.
+          </p>
+          <p class="handwriting sign-off">With care,<br>Aishwary ✦</p>
+        </div>
+
+        <button class="primary-btn" id="replay">Explore again ↺</button>
+      </div>
     </section>
 
   </main>
+
+  <footer class="navigation">
+    <button id="prev" disabled>← Back</button>
+    <div id="dots" aria-label="Slide navigation"></div>
+    <button id="next">Next →</button>
+  </footer>
+
+  <p class="signature">Made with care ✦</p>
 
   <script src="script.js"></script>
 </body>
