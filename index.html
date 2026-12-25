@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>A Little World of Mahi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="progress"><span id="progressBar"></span></div>
+
+  <main>
+
+    <!-- INTRO -->
+    <section class="screen active" id="intro">
+      <div class="intro-content">
+        <p class="eyebrow">A LITTLE SOMETHING FOR</p>
+        <h1>MAHI<span>.</span></h1>
+        <p class="intro-sub">A small world, made just for you.</p>
+        <button class="main-btn" onclick="goTo('kinder')">
+          Enter your little world <span>↗</span>
+        </button>
+      </div>
+      <div class="intro-glow"></div>
+      <span class="signature">Aishwary ✦</span>
+    </section>
+
+    <!-- KINDER JOY -->
+    <section class="screen" id="kinder">
+      <div class="section-heading">
+        <p class="eyebrow">A LITTLE SURPRISE</p>
+        <h2>Something to <em>unwrap.</em></h2>
+        <p>Because some surprises are better when opened yourself.</p>
+      </div>
+
+      <div class="kinder-area">
+        <div class="kinder-egg" id="kinderEgg">
+          <div class="egg-top">
+            <span class="kinder-brand">kinder</span>
+            <span class="egg-small">JOY</span>
+            <span class="egg-shine"></span>
+          </div>
+          <div class="egg-bottom">
+            <span class="egg-bottom-text">A LITTLE JOY</span>
+          </div>
+        </div>
+        <p class="hint" id="kinderHint">Tap the egg to open your surprise</p>
+      </div>
+
+      <div class="reveal-message" id="kinderMessage">
+        <span class="tiny-star">✦</span>
+        <h3>A little joy, for a person who brings plenty of it.</h3>
+        <p>Happy birthday, Mahi. I hope today gives you a hundred little reasons to smile.</p>
+      </div>
+
+      <button class="next-btn" onclick="goTo('vinyl')">There's more <span>→</span></button>
+      <span class="signature">Aishwary ✦</span>
+    </section>
+
+    <!-- VINYL -->
+    <section class="screen" id="vinyl">
+      <div class="section-heading">
+        <p class="eyebrow">SIDE A · A SONG FOR YOU</p>
+        <h2>Press play. <em>Take a moment.</em></h2>
+        <p>Every birthday deserves a soundtrack.</p>
+      </div>
+
+      <div class="turntable">
+        <div class="turntable-body">
+          <div class="record" id="record">
+            <div class="record-grooves"></div>
+            <div class="record-label">
+              <span>FOR</span>
+              <strong>MAHI</strong>
+              <small>✦ BIRTHDAY EDITION ✦</small>
+            </div>
+          </div>
+          <div class="tonearm" id="tonearm">
+            <div class="tonearm-head"></div>
+          </div>
+          <div class="turntable-light"></div>
+        </div>
+      </div>
+
+      <button class="main-btn play-btn" id="playButton">
+        <span id="playText">Play her song</span> <span>▶</span>
+      </button>
+
+      <div class="music-player" id="musicPlayer">
+        <iframe
+          id="youtubePlayer"
+          src=""
+          title="Mahi's birthday song"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="music-note">The music will play right here, inside your little world.</p>
+
+      <button class="next-btn" onclick="goTo('rasmalai')">Save some room for dessert <span>→</span></button>
+      <span class="signature">Aishwary ✦</span>
+    </section>
+
+    <!-- RASMALAI -->
+    <section class="screen" id="rasmalai">
+      <div class="section-heading">
+        <p class="eyebrow">A SWEET LITTLE PAUSE</p>
+        <h2>Made of <em>sweetness.</em></h2>
+        <p>Well, we couldn't leave out your favourite dessert.</p>
+      </div>
+
+      <div class="dessert-area" id="dessert">
+        <div class="bowl">
+          <div class="cream">
+            <div class="rasmalai-piece piece-one"></div>
+            <div class="rasmalai-piece piece-two"></div>
+            <div class="pistachio p1"></div>
+            <div class="pistachio p2"></div>
+            <div class="saffron s1"></div>
+            <div class="saffron s2"></div>
+          </div>
+          <div class="bowl-rim"></div>
+          <div class="bowl-base"></div>
+        </div>
+        <p class="hint">Tap the bowl for a little sweetness</p>
+      </div>
+
+      <div class="dessert-message" id="dessertMessage">
+        <h3>Life should always have a little extra sweetness.</h3>
+        <p>And your birthday should definitely come with unlimited rasmalai. No arguments.</p>
+      </div>
+
+      <button class="next-btn" onclick="goTo('mountains')">One last surprise <span>→</span></button>
+      <span class="signature">Aishwary ✦</span>
+    </section>
+
+    <!-- MOUNTAINS -->
+    <section class="screen mountain-screen" id="mountains">
+      <div class="mountain-intro">
+        <p class="eyebrow">A PLACE YOU'D LOVE</p>
+        <h2>Somewhere between<br>the clouds and <em>the mountains.</em></h2>
+        <p>There's a little message waiting beyond the view.</p>
+        <button class="main-btn" id="mountainButton">Reveal it <span>↗</span></button>
+      </div>
+
+      <div class="mountain-scene" id="mountainScene">
+        <div class="mountain-photo"></div>
+        <div class="mountain-overlay"></div>
+        <div class="mountain-left"></div>
+        <div class="mountain-right"></div>
+        <div class="mountain-message">
+          <p class="eyebrow">A WISH FOR YOU</p>
+          <h2>May life take you<br>to beautiful places.</h2>
+          <p>May you find the kind of peace that feels like a mountain morning, the kind of happiness that stays, and countless reasons to look forward to tomorrow.</p>
+          <span>Keep exploring, Mahi. ✦</span>
+        </div>
+      </div>
+      <button class="next-btn mountain-next" onclick="goTo('final')">A final note <span>→</span></button>
+      <span class="signature">Aishwary ✦</span>
+    </section>
+
+    <!-- FINAL -->
+    <section class="screen" id="final">
+      <div class="final-content">
+        <p class="eyebrow">HAPPY BIRTHDAY, MAHI</p>
+        <h2>Here's to <em>you.</em></h2>
+        <div class="letter">
+          <p>Dear Mahi,</p>
+          <p>I hope this new year of your life brings you wonderful memories, unexpected adventures, peaceful days and all the happiness you deserve.</p>
+          <p>Never stop being your funny, thoughtful, strong and wonderfully unique self. Keep finding reasons to laugh, keep enjoying the little things, and keep dreaming about all those beautiful places you want to visit.</p>
+          <p>I'm glad to have you in my life. I hope this little surprise makes your day a bit more special.</p>
+          <p>Have the happiest birthday. You deserve a lovely one.</p>
+          <p class="letter-sign">— Aishwary ♡</p>
+        </div>
+        <button class="main-btn" onclick="restart()">Experience it again ↺</button>
+      </div>
+      <span class="signature">Aishwary ✦</span>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
