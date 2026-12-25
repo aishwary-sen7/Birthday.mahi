@@ -14,17 +14,25 @@
   padding: 0;
 }
 
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
 html {
   background: var(--navy);
-  min-height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
   overflow: hidden;
-  background: #07101f;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--navy);
   color: var(--cream);
   font-family: 'DM Sans', sans-serif;
   -webkit-tap-highlight-color: transparent;
@@ -48,15 +56,14 @@ input:focus-visible {
   display: none !important;
 }
 
-/* =========================
-   BACKGROUND
-========================= */
+/* BACKGROUND */
 
 .sky-background {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  pointer-events: none;
   background:
     radial-gradient(ellipse at 50% 12%, rgba(63, 78, 117, .3), transparent 48%),
     linear-gradient(180deg, #081326, #101b30 60%, #050a13);
@@ -100,16 +107,15 @@ input:focus-visible {
   opacity: .7;
 }
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 .topbar {
   position: relative;
   z-index: 10;
-  width: min(100% - 50px, 1200px);
-  margin: auto;
-  padding: max(22px, env(safe-area-inset-top)) 0 15px;
+  width: min(calc(100% - 50px), 1200px);
+  min-height: 55px;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) 0 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -133,33 +139,37 @@ input:focus-visible {
   letter-spacing: 2px;
 }
 
-/* =========================
-   SLIDES
-========================= */
+/* SLIDE AREA */
 
 #deck {
   position: relative;
   z-index: 2;
-  width: min(100% - 50px, 1200px);
-  height: calc(100svh - 130px);
-  min-height: 430px;
-  margin: auto;
+  width: min(calc(100% - 50px), 1200px);
+  min-height: 0;
+  height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
 }
 
 .slide {
   position: absolute;
   inset: 0;
+  min-height: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(15px);
-  transition: opacity .6s ease, transform .6s ease, visibility .6s;
+  padding: 24px;
+  overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--gold) transparent;
-  padding: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity .5s ease,
+    transform .5s ease,
+    visibility .5s;
 }
 
 .slide.active {
@@ -168,9 +178,7 @@ input:focus-visible {
   transform: translateY(0);
 }
 
-/* =========================
-   TYPOGRAPHY
-========================= */
+/* TYPOGRAPHY */
 
 .eyebrow {
   color: var(--gold);
@@ -178,7 +186,7 @@ input:focus-visible {
   letter-spacing: 4px;
   font-size: 10px;
   line-height: 1.8;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 h1, h2 {
@@ -194,7 +202,7 @@ h1 {
 
 h2 {
   font-size: clamp(43px, 6vw, 76px);
-  margin-bottom: 23px;
+  margin-bottom: 20px;
 }
 
 h1 em, h2 em {
@@ -214,9 +222,7 @@ p {
   line-height: 1.9;
 }
 
-/* =========================
-   BUTTONS
-========================= */
+/* BUTTONS */
 
 .glow-button {
   display: inline-flex;
@@ -225,7 +231,7 @@ p {
   gap: 12px;
   min-height: 48px;
   padding: 13px 25px;
-  margin-top: 27px;
+  margin-top: 25px;
   border: 1px solid rgba(232, 197, 140, .75);
   border-radius: 50px;
   background: linear-gradient(135deg, #f3dbb2, #d5aa69);
@@ -251,9 +257,7 @@ p {
   cursor: default;
 }
 
-/* =========================
-   WELCOME SLIDE
-========================= */
+/* WELCOME */
 
 .welcome-slide {
   text-align: center;
@@ -262,7 +266,7 @@ p {
 .welcome-content {
   position: relative;
   z-index: 2;
-  max-width: 750px;
+  width: min(100%, 750px);
   animation: welcomeIn 1s ease both;
 }
 
@@ -287,14 +291,13 @@ p {
   color: #9999a8;
 }
 
-/* =========================
-   SPLIT SLIDES
-========================= */
+/* SPLIT SLIDES */
 
 .split-slide {
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  gap: clamp(35px, 7vw, 100px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(30px, 6vw, 85px);
+  align-content: center;
   align-items: center;
   text-align: left;
 }
@@ -310,13 +313,14 @@ p {
 .photo-frame {
   position: relative;
   width: min(100%, 490px);
-  height: min(64vh, 490px);
-  min-height: 270px;
+  height: min(58vh, 460px);
+  min-height: 230px;
   border: 1px solid rgba(232, 197, 140, .42);
   border-radius: 5px;
   padding: 10px;
   background: rgba(255, 255, 255, .035);
   box-shadow: 0 25px 70px rgba(0, 0, 0, .4);
+  overflow: hidden;
 }
 
 .feature-photo {
@@ -337,15 +341,17 @@ p {
 }
 
 .split-copy {
+  width: 100%;
   max-width: 490px;
-  padding: 20px 0;
+  min-width: 0;
+  padding: 15px 0;
 }
 
 .split-copy > p:not(.eyebrow):not(.tap-hint):not(.reveal-message):not(.code-feedback) {
   max-width: 410px;
 }
 
-/* KINDER JOY */
+/* REVEAL MESSAGES */
 
 .gift-icon {
   font-size: 23px;
@@ -353,7 +359,7 @@ p {
 }
 
 .reveal-message {
-  margin-top: 22px;
+  margin-top: 20px;
   max-width: 400px;
   color: var(--gold-bright);
   font-family: 'Cormorant Garamond', serif;
@@ -363,7 +369,7 @@ p {
 }
 
 .tap-hint {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: 10px;
   letter-spacing: 1.5px;
   color: #9f9ba3;
@@ -372,7 +378,7 @@ p {
 /* VINYL */
 
 .vinyl-photo .photo-frame {
-  height: min(60vh, 450px);
+  height: min(55vh, 430px);
 }
 
 .record-label {
@@ -400,7 +406,7 @@ p {
 .youtube-wrap {
   width: min(100%, 430px);
   aspect-ratio: 16 / 9;
-  margin-top: 20px;
+  margin-top: 18px;
   border: 1px solid rgba(232, 197, 140, .35);
   border-radius: 9px;
   overflow: hidden;
@@ -408,37 +414,41 @@ p {
 }
 
 .youtube-wrap iframe {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-/* =========================
-   MOUNTAIN SLIDE
-========================= */
+/* MOUNTAIN REVEAL */
 
 .mountain-slide {
   position: relative;
+  display: block;
+  isolation: isolate;
   overflow: hidden;
   border-radius: 5px;
-  isolation: isolate;
+  background: #07101f;
 }
 
 .mountain-background {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
+  overflow: hidden;
 }
 
 .mountain-background::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(4, 9, 20, .85), rgba(4, 9, 20, .1)),
-              linear-gradient(0deg, rgba(4, 9, 20, .5), transparent 55%);
+  background:
+    linear-gradient(90deg, rgba(4, 9, 20, .78), rgba(4, 9, 20, .08)),
+    linear-gradient(0deg, rgba(4, 9, 20, .45), transparent 60%);
 }
 
 .mountain-photo {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -450,7 +460,7 @@ p {
   left: 8%;
   top: 50%;
   transform: translateY(-50%);
-  max-width: 480px;
+  width: min(80%, 480px);
   transition: opacity .5s ease, transform .8s ease;
 }
 
@@ -468,7 +478,7 @@ p {
   align-items: center;
   text-align: center;
   padding: 25px;
-  background: rgba(5, 11, 23, .35);
+  background: rgba(5, 11, 23, .3);
   opacity: 0;
   transition: opacity .9s ease 1s;
   pointer-events: none;
@@ -519,13 +529,11 @@ p {
   opacity: 1;
 }
 
-/* =========================
-   SECRET SLIDE
-========================= */
+/* SECRET MESSAGE */
 
 .secret-art {
   width: 100%;
-  min-height: 350px;
+  min-height: 300px;
   position: relative;
   display: grid;
   place-items: center;
@@ -533,8 +541,8 @@ p {
 
 .lock-orbit {
   position: absolute;
-  width: 270px;
-  height: 270px;
+  width: 250px;
+  height: 250px;
   border: 1px solid rgba(232, 197, 140, .22);
   border-radius: 50%;
 }
@@ -613,7 +621,7 @@ p {
 #secret-code {
   width: 100%;
   padding: 15px 17px;
-  margin-top: 22px;
+  margin-top: 18px;
   border: 1px solid rgba(232, 197, 140, .45);
   border-radius: 6px;
   background: rgba(0, 0, 0, .25);
@@ -635,13 +643,13 @@ p {
 .code-feedback {
   min-height: 22px;
   margin-top: 12px;
-  color: #e8c58c;
+  color: var(--gold);
   font-size: 12px;
 }
 
 .secret-message {
   max-width: 450px;
-  max-height: 230px;
+  max-height: 220px;
   overflow-y: auto;
   margin-top: 18px;
   padding: 19px;
@@ -658,24 +666,22 @@ p {
   line-height: 1.65;
 }
 
-/* =========================
-   FINAL SLIDE
-========================= */
+/* FINAL SLIDE */
 
 .final-slide {
   display: grid;
-  grid-template-columns: .8fr 1.2fr;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   grid-template-rows: 1fr auto;
-  gap: 20px 55px;
+  gap: 18px 45px;
   align-items: center;
-  padding-bottom: 35px;
+  padding-bottom: 25px;
 }
 
 .final-photo {
   position: relative;
   width: 100%;
   max-width: 390px;
-  height: min(55vh, 420px);
+  height: min(50vh, 400px);
   justify-self: center;
 }
 
@@ -721,7 +727,7 @@ p {
 }
 
 .final-letter p:not(.eyebrow) {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .final-letter h2 {
@@ -746,7 +752,7 @@ p {
 
 .made-with-care {
   position: absolute;
-  bottom: 0;
+  bottom: 5px;
   right: 10px;
   color: #9995a0;
   font-size: 9px;
@@ -757,16 +763,15 @@ p {
   color: var(--gold);
 }
 
-/* =========================
-   NAVIGATION
-========================= */
+/* BOTTOM NAVIGATION */
 
 .navigation {
   position: relative;
   z-index: 10;
-  width: min(100% - 40px, 1200px);
-  height: 65px;
-  margin: auto;
+  width: min(calc(100% - 40px), 1200px);
+  min-height: 65px;
+  margin: 0 auto;
+  padding-bottom: env(safe-area-inset-bottom);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -780,7 +785,6 @@ p {
   border-radius: 30px;
   font-size: 11px;
   letter-spacing: 1px;
-  transition: .2s ease;
 }
 
 .nav-button:active {
@@ -814,9 +818,7 @@ p {
   background: var(--gold);
 }
 
-/* =========================
-   ANIMATIONS
-========================= */
+/* ANIMATIONS */
 
 @keyframes stars {
   from { opacity: .5; }
@@ -856,9 +858,7 @@ p {
   }
 }
 
-/* =========================
-   TABLET
-========================= */
+/* TABLETS */
 
 @media (min-width: 700px) and (max-width: 1050px) {
   #deck {
@@ -866,12 +866,12 @@ p {
   }
 
   .split-slide {
-    gap: 30px;
-    grid-template-columns: 1fr 1fr;
+    gap: 28px;
   }
 
   .photo-frame {
-    height: min(55vh, 420px);
+    height: min(52vh, 390px);
+    min-height: 220px;
   }
 
   .split-copy h2 {
@@ -879,7 +879,7 @@ p {
   }
 
   .secret-art {
-    min-height: 280px;
+    min-height: 250px;
   }
 
   .lock-orbit {
@@ -888,14 +888,16 @@ p {
   }
 }
 
-/* =========================
-   PHONE
-========================= */
+/* PHONES */
 
 @media (max-width: 699px) {
+  body {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
   .topbar {
     width: calc(100% - 32px);
-    padding-top: max(16px, env(safe-area-inset-top));
+    min-height: 48px;
   }
 
   .brand {
@@ -904,31 +906,35 @@ p {
   }
 
   #deck {
-    width: calc(100% - 22px);
-    height: calc(100svh - 112px);
-    min-height: 390px;
+    width: calc(100% - 18px);
   }
 
   .slide {
-    padding: 16px 13px;
+    padding: 15px 12px;
+    align-items: flex-start;
+  }
+
+  .welcome-slide {
+    align-items: center;
   }
 
   .split-slide {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 20px;
-    padding: 14px 10px 25px;
+    align-items: center;
+    gap: 17px;
+    padding: 15px 10px 25px;
   }
 
   .split-photo {
     flex: 0 0 auto;
-    width: min(100%, 360px);
+    width: min(100%, 350px);
   }
 
   .photo-frame {
-    height: clamp(190px, 30svh, 270px);
-    min-height: 180px;
+    height: clamp(175px, 27svh, 245px);
+    min-height: 170px;
   }
 
   .split-copy {
@@ -940,7 +946,7 @@ p {
   .eyebrow {
     font-size: 9px;
     letter-spacing: 3px;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
   }
 
   h1 {
@@ -949,7 +955,7 @@ p {
 
   h2 {
     font-size: clamp(37px, 11vw, 54px);
-    margin-bottom: 14px;
+    margin-bottom: 13px;
   }
 
   p {
@@ -957,9 +963,9 @@ p {
   }
 
   .glow-button {
-    margin-top: 18px;
+    margin-top: 17px;
     min-height: 44px;
-    padding: 11px 20px;
+    padding: 11px 19px;
     font-size: 10px;
   }
 
@@ -968,7 +974,7 @@ p {
   }
 
   .youtube-wrap {
-    margin: 17px auto 0;
+    margin: 15px auto 0;
   }
 
   .record-label {
@@ -978,13 +984,13 @@ p {
   }
 
   .secret-art {
-    min-height: 190px;
-    flex: 0 0 190px;
+    min-height: 175px;
+    flex: 0 0 175px;
   }
 
   .lock-orbit {
-    width: 165px;
-    height: 165px;
+    width: 160px;
+    height: 160px;
   }
 
   .lock-symbol {
@@ -1004,28 +1010,30 @@ p {
   .mountain-copy {
     left: 6%;
     right: 6%;
+    width: 88%;
     text-align: center;
   }
 
   .mountain-copy h2 {
-    font-size: 44px;
+    font-size: 42px;
   }
 
   .mountain-reveal-message h2 {
-    font-size: 39px;
+    font-size: 38px;
   }
 
   .final-slide {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 15px;
+    align-items: center;
+    gap: 13px;
     padding: 10px 14px 35px;
   }
 
   .final-photo {
-    width: min(100%, 260px);
-    height: 210px;
+    width: min(100%, 245px);
+    height: 190px;
     flex: 0 0 auto;
   }
 
@@ -1047,12 +1055,12 @@ p {
   }
 
   .final-letter h2 {
-    font-size: 42px;
+    font-size: 40px;
   }
 
   .final-letter p:not(.eyebrow) {
     font-size: 12px;
-    margin-top: 11px;
+    margin-top: 10px;
   }
 
   .final-signature {
@@ -1070,7 +1078,7 @@ p {
 
   .navigation {
     width: calc(100% - 24px);
-    height: 54px;
+    min-height: 54px;
   }
 
   .nav-button {
@@ -1095,20 +1103,25 @@ p {
 /* SHORT LANDSCAPE */
 
 @media (max-height: 520px) and (orientation: landscape) {
-  #deck {
-    height: calc(100svh - 100px);
-    min-height: 270px;
+  .topbar {
+    min-height: 42px;
+    padding-top: 7px;
+  }
+
+  .navigation {
+    min-height: 48px;
   }
 
   .split-slide {
-    grid-template-columns: .9fr 1.1fr;
     display: grid;
-    gap: 22px;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 20px;
+    align-items: center;
   }
 
   .photo-frame {
-    height: 65svh;
-    min-height: 170px;
+    height: 60svh;
+    min-height: 155px;
   }
 
   .split-copy {
@@ -1129,11 +1142,11 @@ p {
   }
 
   .secret-art {
-    min-height: 220px;
+    min-height: 190px;
   }
 
   .final-photo {
-    height: 220px;
+    height: 190px;
   }
 }
 
