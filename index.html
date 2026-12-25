@@ -17,12 +17,14 @@
 
 <body>
 
+  <!-- BACKGROUND -->
   <div class="sky-background" aria-hidden="true">
     <div class="sky-stars"></div>
     <div class="sky-glow"></div>
     <div class="sky-mountains"></div>
   </div>
 
+  <!-- HEADER -->
   <header class="topbar">
     <div class="brand">A LITTLE WORLD FOR MAHI <span>✦</span></div>
     <div class="slide-counter" id="counter">01 / 07</div>
@@ -32,6 +34,7 @@
 
     <!-- 1. WELCOME -->
     <section class="slide welcome-slide active" id="slide-1" aria-hidden="false">
+
       <div class="welcome-moon" aria-hidden="true">☾</div>
 
       <div class="welcome-content">
@@ -48,7 +51,9 @@
           Enter your little world <span>✦</span>
         </button>
 
-        <p class="tiny-note">Best explored slowly, one surprise at a time.</p>
+        <p class="tiny-note">
+          Best explored slowly, one surprise at a time.
+        </p>
       </div>
     </section>
 
@@ -58,13 +63,20 @@
 
       <div class="split-photo kinder-photo">
         <div class="photo-frame">
+
           <img
-            src="https://www.starquik.com/cdn/shop/files/SQ106541_34435ca0-fd1c-4ecd-9a5b-d19bc5a0cff3.jpg?v=1754327887"
-            alt="Kinder Joy egg"
+            src="images/kinder-joy.jpg"
+            onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/8/87/Kinder_Joy_02.jpg';"
+            alt="An opened Kinder Joy egg"
             class="feature-photo kinder-image"
             loading="eager"
           >
+
         </div>
+
+        <small style="display:block;text-align:center;color:#aaa;font-size:9px;margin-top:8px;">
+          Photo: Sebastian Koppehel · CC BY 4.0
+        </small>
       </div>
 
       <div class="split-copy">
@@ -86,7 +98,9 @@
           A little treat for someone who deserves a lovely day. ♡
         </p>
 
-        <p class="tap-hint" id="kinder-hint">Tap the button for your surprise</p>
+        <p class="tap-hint" id="kinder-hint">
+          Tap the button for your surprise
+        </p>
       </div>
     </section>
 
@@ -96,6 +110,7 @@
 
       <div class="split-photo vinyl-photo">
         <div class="photo-frame">
+
           <img
             src="https://alderlight.com/img/image9_vinyl-setups-ideas_lighting-magic.jpg"
             alt="A vinyl record player surrounded by warm fairy lights"
@@ -112,7 +127,9 @@
 
         <h2>Press play,<br>please. <span class="music-note">♫</span></h2>
 
-        <p>A song I wanted to put<br>in your little world.</p>
+        <p>
+          A song I wanted to put<br>in your little world.
+        </p>
 
         <button class="glow-button" id="play-record" type="button">
           <span id="play-icon">▶</span>
@@ -130,7 +147,9 @@
           ></iframe>
         </div>
 
-        <p class="tap-hint">You can also use the player controls to listen.</p>
+        <p class="tap-hint">
+          You can also use the player controls to listen.
+        </p>
       </div>
     </section>
 
@@ -140,12 +159,14 @@
 
       <div class="split-photo rasmalai-photo">
         <div class="photo-frame">
+
           <img
             src="https://www.brijwasioriginal.com/assets/images/slice/our_products/bengali_sweets/02_kesar_rajbhog_rasmalai.jpg"
             alt="Traditional rasmalai served in a bowl"
             class="feature-photo"
             loading="eager"
           >
+
         </div>
       </div>
 
@@ -184,11 +205,15 @@
       </div>
 
       <div class="mountain-copy">
-        <p class="eyebrow">Somewhere between<br>the stars and mountains</p>
+        <p class="eyebrow">
+          Somewhere between<br>the stars and mountains
+        </p>
 
         <h2>A view worth<br>waiting for. <span class="heart">♡</span></h2>
 
-        <p>Move the mountains and<br>discover your wish.</p>
+        <p>
+          Move the mountains and<br>discover your wish.
+        </p>
 
         <button class="glow-button" id="mountain-button" type="button">
           Reveal the view
@@ -197,8 +222,12 @@
 
       <div class="mountain-reveal-message" id="mountain-message" aria-live="polite">
         <p class="eyebrow">A little wish for you</p>
+
         <h2>May your world<br>always be this beautiful.</h2>
-        <p>May the coming year bring you countless reasons to smile. ♡</p>
+
+        <p>
+          May the coming year bring you countless reasons to smile. ♡
+        </p>
       </div>
 
       <div class="mountain-shutter mountain-shutter-left"></div>
@@ -228,9 +257,12 @@
 
         <h2>A message only<br>you can unlock. <span class="heart">♡</span></h2>
 
-        <p>Enter the code below to reveal<br>something special.</p>
+        <p>
+          Enter the code below to reveal<br>something special.
+        </p>
 
         <form class="secret-form" id="secret-form">
+
           <input
             type="text"
             id="secret-code"
@@ -242,29 +274,28 @@
           <button class="glow-button" type="submit" id="unlock-button">
             Unlock message
           </button>
+
         </form>
 
         <p class="code-feedback" id="code-feedback" aria-live="polite"></p>
 
         <div class="secret-message" id="secret-message" hidden>
-          <p id="secret-text">
-            Some people become a beautiful part of our story without even
-            realising it.
+          <p id="secret-text">Some people become a beautiful part of our story without even
+realising it.
 
-            And sometimes, the smallest conversations, the simplest moments,
-            and the people who make ordinary days better leave the biggest
-            impressions.
+And sometimes, the smallest conversations, the simplest moments,
+and the people who make ordinary days better leave the biggest
+impressions.
 
-            Mahi, I hope you never underestimate the difference your presence
-            makes. You deserve the same kindness, happiness, and appreciation
-            that you so effortlessly bring into the lives of others.
+Mahi, I hope you never underestimate the difference your presence
+makes. You deserve the same kindness, happiness, and appreciation
+that you so effortlessly bring into the lives of others.
 
-            No matter how much time passes or how busy life gets, I hope you
-            always remember this:
+No matter how much time passes or how busy life gets, I hope you
+always remember this:
 
-            You are someone worth celebrating, not just today, but on all the
-            ordinary days too. ♡
-          </p>
+You are someone worth celebrating, not just today, but on all the
+ordinary days too. ♡</p>
         </div>
 
         <p class="tap-hint">Hint: It's something personal...</p>
@@ -276,6 +307,7 @@
     <section class="slide final-slide" id="slide-7" aria-hidden="true">
 
       <div class="final-photo">
+
         <img
           src="https://static.wixstatic.com/media/d08d29_a226b4956a07432cb62861f54b82c039~mv2.png/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/d08d29_a226b4956a07432cb62861f54b82c039~mv2.png"
           alt="A glowing birthday wishes jar"
@@ -288,6 +320,7 @@
           <strong>Mahi ♡</strong>
           <span>☆</span>
         </div>
+
       </div>
 
       <div class="final-letter">
@@ -309,6 +342,7 @@
 
       <div class="final-signature">
         <p>With lots of respect and gratitude,</p>
+
         <div class="signature">Aishwary ♡</div>
 
         <button class="glow-button" id="replay" type="button">
@@ -316,7 +350,10 @@
         </button>
       </div>
 
-      <div class="made-with-care">Made with care <span>✦</span></div>
+      <div class="made-with-care">
+        Made with care <span>✦</span>
+      </div>
+
     </section>
 
   </main>
@@ -324,6 +361,7 @@
 
   <!-- BOTTOM NAVIGATION -->
   <footer class="navigation">
+
     <button id="prev" class="nav-button" type="button" disabled>
       ← Back
     </button>
@@ -333,8 +371,10 @@
     <button id="next" class="nav-button" type="button">
       Next →
     </button>
+
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
