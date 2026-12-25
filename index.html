@@ -3,8 +3,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080b16">
+  <meta name="description" content="A little birthday universe made for Mahi.">
   <title>A Little World for Mahi ✦</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +14,9 @@
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
-  <div class="sky">
+<body>
+  <div class="sky" aria-hidden="true">
     <div class="stars"></div>
     <div class="milky-way"></div>
     <div class="mountain mountain-back"></div>
@@ -29,7 +30,7 @@
 
   <main class="deck" id="deck">
 
-    <!-- SLIDE 1: WELCOME -->
+    <!-- 1. WELCOME -->
     <section class="slide active" data-title="Welcome">
       <div class="content center">
         <p class="eyebrow">A small universe, made for one person</p>
@@ -38,12 +39,14 @@
           Tonight, the stars have something to tell you.
           And I made a little place for you to discover it.
         </p>
-        <button class="primary-btn next-btn">Enter your little world <span>✦</span></button>
+        <button class="primary-btn next-btn">
+          Enter your little world <span>✦</span>
+        </button>
         <p class="tiny-note">Best explored slowly, one surprise at a time.</p>
       </div>
     </section>
 
-    <!-- SLIDE 2: KINDER JOY -->
+    <!-- 2. KINDER JOY -->
     <section class="slide" data-title="A Sweet Surprise">
       <div class="content center">
         <p class="eyebrow">A little sweetness</p>
@@ -54,25 +57,31 @@
         </p>
 
         <div class="kinder-scene">
-          <div class="kinder-egg" id="kinder">
-            <div class="egg-top">
-              <span>KINDER</span>
-              <small>JOY</small>
-            </div>
-            <div class="egg-bottom"></div>
-            <div class="egg-seam"></div>
-          </div>
-          <p class="interaction-hint" id="kinder-hint">Tap the egg to open it</p>
+          <button class="kinder-object" id="kinder" type="button"
+            aria-label="Open the Kinder Joy surprise">
+            <img class="kinder-closed"
+              src="https://amador.com/content/images/42/shokoladne-yaytse-kinder-joy-20-g-47618512381683.jpg"
+              alt="Closed Kinder Joy egg">
+            <img class="kinder-open"
+              src="https://www.ferrero.com/at/sites/ferrero_at/files/styles/width_768/public/2023-06/kinder-joy-ig-meno-crema-paletta-carta.jpg?t=1767968782"
+              alt="Opened Kinder Joy with chocolate and cream">
+          </button>
+          <p class="interaction-hint" id="kinder-hint">
+            Tap the egg to open it
+          </p>
         </div>
 
         <div class="reveal-message hidden" id="kinder-message">
           <h3>A little surprise for you ♡</h3>
-          <p>Some people make ordinary days feel special. You're one of them.</p>
+          <p>
+            Some people make ordinary days feel special.
+            You're one of them.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 3: VINYL -->
+    <!-- 3. VINYL -->
     <section class="slide" data-title="A Song for You">
       <div class="content center">
         <p class="eyebrow">Every memory has a soundtrack</p>
@@ -86,7 +95,9 @@
             <div class="vinyl-grooves"></div>
             <div class="vinyl-label">M</div>
           </div>
-          <button class="primary-btn" id="play-record">Play the song ♫</button>
+          <button class="primary-btn" id="play-record">
+            Play the song ♫
+          </button>
         </div>
 
         <div class="youtube-wrap">
@@ -103,7 +114,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: RASMALAI -->
+    <!-- 4. RASMALAI -->
     <section class="slide" data-title="A Sweet Note">
       <div class="content center">
         <p class="eyebrow">A dessert-sized surprise</p>
@@ -113,46 +124,56 @@
           So here's the next best thing.
         </p>
 
-        <div class="dessert-scene">
-          <button class="rasmalai-bowl" id="rasmalai" aria-label="Reveal your message">
-            <span class="bowl-rim"></span>
-            <span class="cream"></span>
-            <span class="sweet sweet-one"></span>
-            <span class="sweet sweet-two"></span>
-            <span class="pistachio">✦</span>
+        <div class="rasmalai-scene">
+          <button class="rasmalai-photo" id="rasmalai" type="button"
+            aria-label="Reveal your rasmalai message">
+            <img
+              src="https://static.wixstatic.com/media/631137_f61f3ab0e8844976b95fdf3515d81c22~mv2.jpg/v1/fill/w_980%2Ch_1198%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Artboard%201%20%281%29.jpg"
+              alt="Traditional rasmalai garnished with pistachios and saffron">
+            <span class="photo-tap">Tap for a little surprise ✦</span>
           </button>
-          <p class="interaction-hint" id="rasmalai-hint">Tap the bowl for your message</p>
+          <p class="interaction-hint" id="rasmalai-hint">
+            Tap the bowl for your message
+          </p>
         </div>
 
         <div class="reveal-message hidden" id="rasmalai-message">
           <h3>One sweet reminder ♡</h3>
-          <p>Never forget how much happiness you bring into the little moments.</p>
+          <p>
+            Never forget how much happiness you bring
+            into the little moments.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 5: MOUNTAIN REVEAL -->
+    <!-- 5. MOUNTAIN REVEAL -->
     <section class="slide" data-title="A Mountain Wish">
       <div class="content center">
         <p class="eyebrow">Somewhere between the stars and mountains</p>
         <h2>A view worth <em>waiting for.</em></h2>
-        <p class="description">Move the mountains and discover your wish.</p>
+        <p class="description">
+          Move the mountains and discover your wish.
+        </p>
 
         <div class="mountain-reveal" id="mountain-reveal">
-          <div class="reveal-mountain left"></div>
-          <div class="reveal-mountain right"></div>
+          <div class="mountain-panel mountain-left"></div>
+          <div class="mountain-panel mountain-right"></div>
+
           <div class="mountain-message">
-            <span>✦</span>
+            <span class="mountain-star">✦</span>
             <h3>May life take you</h3>
             <p>to places that make your heart feel at home.</p>
           </div>
         </div>
 
-        <button class="primary-btn" id="mountain-button">Reveal the view</button>
+        <button class="primary-btn" id="mountain-button">
+          Reveal the view
+        </button>
       </div>
     </section>
 
-    <!-- SLIDE 6: SECRET CODE -->
+    <!-- 6. SECRET CODE -->
     <section class="slide" data-title="Secret Access">
       <div class="content center">
         <p class="eyebrow">A little mystery awaits</p>
@@ -165,15 +186,20 @@
         <div class="secret-panel">
           <div class="lock-icon">✧</div>
           <label for="secret-code">YOUR SECRET CODE</label>
+
           <input
             id="secret-code"
             type="text"
             placeholder="Enter your code"
             autocomplete="off"
-            maxlength="30"
-          >
-          <button class="primary-btn" id="unlock-button">Unlock message</button>
+            maxlength="30">
+
+          <button class="primary-btn" id="unlock-button">
+            Unlock message
+          </button>
+
           <p id="code-feedback" aria-live="polite"></p>
+
           <div class="secret-message hidden" id="secret-message">
             <h3>You've found it!</h3>
             <p id="secret-text"></p>
@@ -182,7 +208,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: FINAL LETTER -->
+    <!-- 7. FINAL LETTER -->
     <section class="slide" data-title="The Birthday Letter">
       <div class="content center">
         <p class="eyebrow">One last thing</p>
@@ -203,10 +229,14 @@
             I hope this little corner of the internet made your day
             a little more special.
           </p>
-          <p class="handwriting sign-off">With care,<br>Aishwary ✦</p>
+          <p class="handwriting sign-off">
+            With care,<br>Aishwary ✦
+          </p>
         </div>
 
-        <button class="primary-btn" id="replay">Explore again ↺</button>
+        <button class="primary-btn" id="replay">
+          Explore again ↺
+        </button>
       </div>
     </section>
 
