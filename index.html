@@ -4,251 +4,336 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080b16">
-  <meta name="description" content="A little birthday universe made for Mahi.">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="A little birthday world made for Mahi.">
   <title>A Little World for Mahi ✦</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Allura&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <div class="sky" aria-hidden="true">
-    <div class="stars"></div>
-    <div class="milky-way"></div>
-    <div class="mountain mountain-back"></div>
-    <div class="mountain mountain-front"></div>
+
+  <div class="sky-background" aria-hidden="true">
+    <div class="sky-stars"></div>
+    <div class="sky-glow"></div>
+    <div class="sky-mountains"></div>
   </div>
 
   <header class="topbar">
-    <span>A LITTLE WORLD FOR MAHI</span>
-    <span id="counter">01 / 07</span>
+    <div class="brand">A LITTLE WORLD FOR MAHI <span>✦</span></div>
+    <div class="slide-counter" id="counter">01 / 07</div>
   </header>
 
-  <main class="deck" id="deck">
+  <main id="deck">
 
     <!-- 1. WELCOME -->
-    <section class="slide active" data-title="Welcome">
-      <div class="content center">
+    <section class="slide welcome-slide active" id="slide-1" aria-hidden="false">
+      <div class="welcome-moon" aria-hidden="true">☾</div>
+
+      <div class="welcome-content">
         <p class="eyebrow">A small universe, made for one person</p>
-        <h1>Hey, <em>Mahi.</em></h1>
-        <p class="intro-text">
-          Tonight, the stars have something to tell you.
+
+        <h1>Hey, <em>Mahi.</em> <span class="heart">♡</span></h1>
+
+        <p class="welcome-description">
+          Tonight, the stars have something to tell you.<br>
           And I made a little place for you to discover it.
         </p>
-        <button class="primary-btn next-btn">
+
+        <button class="glow-button" id="enter-world" type="button">
           Enter your little world <span>✦</span>
         </button>
+
         <p class="tiny-note">Best explored slowly, one surprise at a time.</p>
       </div>
     </section>
 
+
     <!-- 2. KINDER JOY -->
-    <section class="slide" data-title="A Sweet Surprise">
-      <div class="content center">
+    <section class="slide split-slide" id="slide-2" aria-hidden="true">
+
+      <div class="split-photo kinder-photo">
+        <div class="photo-frame">
+          <img
+            src="https://www.starquik.com/cdn/shop/files/SQ106541_34435ca0-fd1c-4ecd-9a5b-d19bc5a0cff3.jpg?v=1754327887"
+            alt="Kinder Joy egg"
+            class="feature-photo kinder-image"
+            loading="eager"
+          >
+        </div>
+      </div>
+
+      <div class="split-copy">
         <p class="eyebrow">A little sweetness</p>
-        <h2>Something <em>you love.</em></h2>
-        <p class="description">
+
+        <h2>Something<br>you love. <span class="heart">♡</span></h2>
+
+        <p>
           Well, a birthday without a little Kinder Joy?
           That simply wouldn't be right.
         </p>
 
-        <div class="kinder-scene">
-          <button class="kinder-object" id="kinder" type="button"
-            aria-label="Open the Kinder Joy surprise">
-            <img class="kinder-closed"
-              src="https://amador.com/content/images/42/shokoladne-yaytse-kinder-joy-20-g-47618512381683.jpg"
-              alt="Closed Kinder Joy egg">
-            <img class="kinder-open"
-              src="https://www.ferrero.com/at/sites/ferrero_at/files/styles/width_768/public/2023-06/kinder-joy-ig-meno-crema-paletta-carta.jpg?t=1767968782"
-              alt="Opened Kinder Joy with chocolate and cream">
-          </button>
-          <p class="interaction-hint" id="kinder-hint">
-            Tap the egg to open it
-          </p>
-        </div>
+        <button class="glow-button reveal-button" id="kinder-button" type="button">
+          <span class="gift-icon">♔</span>
+          <span>A little surprise<br>inside...</span>
+        </button>
 
-        <div class="reveal-message hidden" id="kinder-message">
-          <h3>A little surprise for you ♡</h3>
-          <p>
-            Some people make ordinary days feel special.
-            You're one of them.
-          </p>
-        </div>
+        <p class="reveal-message" id="kinder-message" hidden>
+          A little treat for someone who deserves a lovely day. ♡
+        </p>
+
+        <p class="tap-hint" id="kinder-hint">Tap the button for your surprise</p>
       </div>
     </section>
 
-    <!-- 3. VINYL -->
-    <section class="slide" data-title="A Song for You">
-      <div class="content center">
-        <p class="eyebrow">Every memory has a soundtrack</p>
-        <h2>Press play, <em>please.</em></h2>
-        <p class="description">
-          A song I wanted to put in your little world.
-        </p>
 
-        <div class="vinyl-scene">
-          <div class="vinyl" id="vinyl">
-            <div class="vinyl-grooves"></div>
-            <div class="vinyl-label">M</div>
-          </div>
-          <button class="primary-btn" id="play-record">
-            Play the song ♫
-          </button>
+    <!-- 3. VINYL PLAYER -->
+    <section class="slide split-slide vinyl-slide" id="slide-3" aria-hidden="true">
+
+      <div class="split-photo vinyl-photo">
+        <div class="photo-frame">
+          <img
+            src="https://alderlight.com/img/image9_vinyl-setups-ideas_lighting-magic.jpg"
+            alt="A vinyl record player surrounded by warm fairy lights"
+            class="feature-photo"
+            loading="eager"
+          >
+
+          <div class="record-label">Mahi ♡</div>
         </div>
+      </div>
+
+      <div class="split-copy">
+        <p class="eyebrow">Every memory has a soundtrack</p>
+
+        <h2>Press play,<br>please. <span class="music-note">♫</span></h2>
+
+        <p>A song I wanted to put<br>in your little world.</p>
+
+        <button class="glow-button" id="play-record" type="button">
+          <span id="play-icon">▶</span>
+          <span id="play-label">Play the song ♫</span>
+        </button>
 
         <div class="youtube-wrap">
           <iframe
             id="youtube-player"
-            src="https://www.youtube-nocookie.com/embed/T9RQrpuPt6o?enablejsapi=1"
+            src="https://www.youtube-nocookie.com/embed/T9RQrpuPt6o?enablejsapi=1&rel=0"
             title="A song for Mahi"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="autoplay; encrypted-media; picture-in-picture"
             referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
+            allowfullscreen
+          ></iframe>
         </div>
-        <p class="tiny-note">Use the player controls to listen.</p>
+
+        <p class="tap-hint">You can also use the player controls to listen.</p>
       </div>
     </section>
 
+
     <!-- 4. RASMALAI -->
-    <section class="slide" data-title="A Sweet Note">
-      <div class="content center">
+    <section class="slide split-slide" id="slide-4" aria-hidden="true">
+
+      <div class="split-photo rasmalai-photo">
+        <div class="photo-frame">
+          <img
+            src="https://www.brijwasioriginal.com/assets/images/slice/our_products/bengali_sweets/02_kesar_rajbhog_rasmalai.jpg"
+            alt="Traditional rasmalai served in a bowl"
+            class="feature-photo"
+            loading="eager"
+          >
+        </div>
+      </div>
+
+      <div class="split-copy">
         <p class="eyebrow">A dessert-sized surprise</p>
-        <h2>Rasmalai <em>time.</em></h2>
-        <p class="description">
+
+        <h2><em>Rasmalai</em><br>time. <span class="heart">♡</span></h2>
+
+        <p>
           I couldn't send the actual bowl through a screen.
           So here's the next best thing.
         </p>
 
-        <div class="rasmalai-scene">
-          <button class="rasmalai-photo" id="rasmalai" type="button"
-            aria-label="Reveal your rasmalai message">
-            <img
-              src="https://static.wixstatic.com/media/631137_f61f3ab0e8844976b95fdf3515d81c22~mv2.jpg/v1/fill/w_980%2Ch_1198%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Artboard%201%20%281%29.jpg"
-              alt="Traditional rasmalai garnished with pistachios and saffron">
-            <span class="photo-tap">Tap for a little surprise ✦</span>
-          </button>
-          <p class="interaction-hint" id="rasmalai-hint">
-            Tap the bowl for your message
-          </p>
-        </div>
+        <button class="glow-button reveal-button" id="rasmalai-button" type="button">
+          Tap the bowl for your message
+        </button>
 
-        <div class="reveal-message hidden" id="rasmalai-message">
-          <h3>One sweet reminder ♡</h3>
-          <p>
-            Never forget how much happiness you bring
-            into the little moments.
-          </p>
-        </div>
+        <p class="reveal-message" id="rasmalai-message" hidden>
+          A sweet little wish for a wonderful birthday.
+          Hope your day is as lovely as this. ♡
+        </p>
       </div>
     </section>
 
+
     <!-- 5. MOUNTAIN REVEAL -->
-    <section class="slide" data-title="A Mountain Wish">
-      <div class="content center">
-        <p class="eyebrow">Somewhere between the stars and mountains</p>
-        <h2>A view worth <em>waiting for.</em></h2>
-        <p class="description">
-          Move the mountains and discover your wish.
-        </p>
+    <section class="slide mountain-slide" id="slide-5" aria-hidden="true">
 
-        <div class="mountain-reveal" id="mountain-reveal">
-          <div class="mountain-panel mountain-left"></div>
-          <div class="mountain-panel mountain-right"></div>
+      <div class="mountain-background">
+        <img
+          src="https://media1.thrillophilia.com/filestore/3i9gzuibc5qd48lebaq9fen1l4ux_shutterstock_1628171515.jpg?dpr=2&h=900&w=1400"
+          alt="Snowy Himalayan mountains beneath a star-filled sky"
+          class="mountain-photo"
+          loading="eager"
+        >
+      </div>
 
-          <div class="mountain-message">
-            <span class="mountain-star">✦</span>
-            <h3>May life take you</h3>
-            <p>to places that make your heart feel at home.</p>
-          </div>
-        </div>
+      <div class="mountain-copy">
+        <p class="eyebrow">Somewhere between<br>the stars and mountains</p>
 
-        <button class="primary-btn" id="mountain-button">
+        <h2>A view worth<br>waiting for. <span class="heart">♡</span></h2>
+
+        <p>Move the mountains and<br>discover your wish.</p>
+
+        <button class="glow-button" id="mountain-button" type="button">
           Reveal the view
         </button>
       </div>
+
+      <div class="mountain-reveal-message" id="mountain-message" aria-live="polite">
+        <p class="eyebrow">A little wish for you</p>
+        <h2>May your world<br>always be this beautiful.</h2>
+        <p>May the coming year bring you countless reasons to smile. ♡</p>
+      </div>
+
+      <div class="mountain-shutter mountain-shutter-left"></div>
+      <div class="mountain-shutter mountain-shutter-right"></div>
     </section>
 
-    <!-- 6. SECRET CODE -->
-    <section class="slide" data-title="Secret Access">
-      <div class="content center">
+
+    <!-- 6. SECRET MESSAGE -->
+    <section class="slide split-slide secret-slide" id="slide-6" aria-hidden="true">
+
+      <div class="secret-art">
+        <div class="lock-orbit orbit-one"></div>
+        <div class="lock-orbit orbit-two"></div>
+
+        <div class="lock-symbol">
+          <span class="lock-shackle"></span>
+          <span class="lock-body">✦</span>
+        </div>
+
+        <div class="lock-spark spark-one">✧</div>
+        <div class="lock-spark spark-two">✦</div>
+        <div class="lock-spark spark-three">✧</div>
+      </div>
+
+      <div class="split-copy">
         <p class="eyebrow">A little mystery awaits</p>
-        <h2>A message only <em>you</em> can unlock.</h2>
-        <p class="description">
-          Somewhere outside this little world, there's a code waiting for you.
-          Enter it here.
-        </p>
 
-        <div class="secret-panel">
-          <div class="lock-icon">✧</div>
-          <label for="secret-code">YOUR SECRET CODE</label>
+        <h2>A message only<br>you can unlock. <span class="heart">♡</span></h2>
 
+        <p>Enter the code below to reveal<br>something special.</p>
+
+        <form class="secret-form" id="secret-form">
           <input
-            id="secret-code"
             type="text"
-            placeholder="Enter your code"
+            id="secret-code"
+            placeholder="Enter your code..."
             autocomplete="off"
-            maxlength="30">
+            aria-label="Secret code"
+          >
 
-          <button class="primary-btn" id="unlock-button">
+          <button class="glow-button" type="submit" id="unlock-button">
             Unlock message
           </button>
+        </form>
 
-          <p id="code-feedback" aria-live="polite"></p>
+        <p class="code-feedback" id="code-feedback" aria-live="polite"></p>
 
-          <div class="secret-message hidden" id="secret-message">
-            <h3>You've found it!</h3>
-            <p id="secret-text"></p>
-          </div>
+        <div class="secret-message" id="secret-message" hidden>
+          <p id="secret-text">
+            Some people become a beautiful part of our story without even
+            realising it.
+
+            And sometimes, the smallest conversations, the simplest moments,
+            and the people who make ordinary days better leave the biggest
+            impressions.
+
+            Mahi, I hope you never underestimate the difference your presence
+            makes. You deserve the same kindness, happiness, and appreciation
+            that you so effortlessly bring into the lives of others.
+
+            No matter how much time passes or how busy life gets, I hope you
+            always remember this:
+
+            You are someone worth celebrating, not just today, but on all the
+            ordinary days too. ♡
+          </p>
         </div>
+
+        <p class="tap-hint">Hint: It's something personal...</p>
       </div>
     </section>
 
+
     <!-- 7. FINAL LETTER -->
-    <section class="slide" data-title="The Birthday Letter">
-      <div class="content center">
-        <p class="eyebrow">One last thing</p>
-        <h2>To <em>Mahi.</em></h2>
+    <section class="slide final-slide" id="slide-7" aria-hidden="true">
 
-        <div class="birthday-letter">
-          <p class="handwriting">Dear Mahi,</p>
-          <p>
-            Happy Birthday! I hope this new chapter brings you countless
-            reasons to smile, wonderful places to discover, and people who
-            appreciate the person you are.
-          </p>
-          <p>
-            Keep being curious, keep laughing, and never stop finding magic
-            in ordinary things.
-          </p>
-          <p>
-            I hope this little corner of the internet made your day
-            a little more special.
-          </p>
-          <p class="handwriting sign-off">
-            With care,<br>Aishwary ✦
-          </p>
+      <div class="final-photo">
+        <img
+          src="https://static.wixstatic.com/media/d08d29_a226b4956a07432cb62861f54b82c039~mv2.png/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/d08d29_a226b4956a07432cb62861f54b82c039~mv2.png"
+          alt="A glowing birthday wishes jar"
+          loading="eager"
+        >
+
+        <div class="birthday-card">
+          <span>☆</span>
+          <p>Happy Birthday</p>
+          <strong>Mahi ♡</strong>
+          <span>☆</span>
         </div>
+      </div>
 
-        <button class="primary-btn" id="replay">
-          Explore again ↺
+      <div class="final-letter">
+        <p class="eyebrow">One last thing</p>
+
+        <h2>Thank you for being<br>you, Mahi. <span class="heart">♡</span></h2>
+
+        <p>
+          For the laughter, the conversations, the trust, the support,
+          and all the little moments that might seem ordinary but mean so much.
+        </p>
+
+        <p>
+          I'm sorry I didn't make you feel as appreciated as you should.
+          I hope this little corner of the internet makes one thing clear:
+          you matter to me. And I'm grateful to have you in my life.
+        </p>
+      </div>
+
+      <div class="final-signature">
+        <p>With lots of respect and gratitude,</p>
+        <div class="signature">Aishwary ♡</div>
+
+        <button class="glow-button" id="replay" type="button">
+          Explore again ↻
         </button>
       </div>
+
+      <div class="made-with-care">Made with care <span>✦</span></div>
     </section>
 
   </main>
 
-  <footer class="navigation">
-    <button id="prev" disabled>← Back</button>
-    <div id="dots" aria-label="Slide navigation"></div>
-    <button id="next">Next →</button>
-  </footer>
 
-  <p class="signature">Made with care ✦</p>
+  <!-- BOTTOM NAVIGATION -->
+  <footer class="navigation">
+    <button id="prev" class="nav-button" type="button" disabled>
+      ← Back
+    </button>
+
+    <div id="dots" class="slide-dots" aria-label="Slide navigation"></div>
+
+    <button id="next" class="nav-button" type="button">
+      Next →
+    </button>
+  </footer>
 
   <script src="script.js"></script>
 </body>
