@@ -2,145 +2,222 @@
 (() => {
   "use strict";
 
-  const slides = [...document.querySelectorAll(".slide")];
+  // -----------------------------------------
+  // ELEMENTS
+  // -----------------------------------------
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
   const dotsWrap = document.getElementById("dots");
-  const prev = document.getElementById("prev");
-  const next = document.getElementById("next");
+
+  const prevButton = document.getElementById("prev");
+  const nextButton = document.getElementById("next");
   const counter = document.getElementById("counter");
 
-  let current = 0;
+  const deck = document.getElementById("deck");
 
   if (!slides.length) return;
 
-  // -----------------------------
-  // SLIDE NAVIGATION
-  // -----------------------------
+  let currentSlide = 0;
+  let isPlaying = false;
 
-  slides.forEach((slide, index) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
-    dot.addEventListener("click", () => showSlide(index));
-    dotsWrap?.appendChild(dot);
-  });
+  // -----------------------------------------
+  // SLIDE NAVIGATION
+  // -----------------------------------------
 
   function showSlide(index) {
-    current = Math.max(0, Math.min(index, slides.length - 1));
+    currentSlide = Math.max(0, Math.min(index, slides.length - 1));
 
     slides.forEach((slide, i) => {
-      slide.classList.toggle("active", i === current);
-      slide.setAttribute("aria-hidden", i === current ? "false" : "true");
+      const active = i === currentSlide;
+
+      slide.classList.toggle("active", active);
+      slide.setAttribute("aria-hidden", String(!active));
     });
 
-    const dots = dotsWrap?.querySelectorAll("button") || [];
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === current);
-      dot.setAttribute("aria-current", i === current ? "step" : "false");
-    });
-
+    // Update slide counter
     if (counter) {
-      counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      counter.textContent =
+        `${String(currentSlide + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
     }
 
-    if (prev) prev.disabled = current === 0;
-    if (next) {
-      next.disabled = current === slides.length - 1;
-      next.textContent = current === slides.length - 1 ? "The End" : "Next →";
+    // Update navigation buttons
+    if (prevButton) {
+      prevButton.disabled = currentSlide === 0;
     }
+
+    if (nextButton) {
+      nextButton.disabled = currentSlide === slides.length - 1;
+    }
+
+    // Update navigation dots
+    if (dotsWrap) {
+      Array.from(dotsWrap.children).forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentSlide);
+        dot.setAttribute("aria-current", i === currentSlide ? "step" : "false");
+      });
+    }
+
+    // Return the slide to its starting scroll position
+    slides[currentSlide].scrollTop = 0;
   }
 
-  prev?.addEventListener("click", () => showSlide(current - 1));
-  next?.addEventListener("click", () => showSlide(current + 1));
+  // Create navigation dots
+  if (dotsWrap) {
+    dotsWrap.innerHTML = "";
 
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+
+      dot.type = "button";
+      dot.className = "dot";
+      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+
+      dot.addEventListener("click", () => showSlide(i));
+
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  if (prevButton) {
+    prevButton.addEventListener("click", () => {
+      showSlide(currentSlide - 1);
+    });
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      showSlide(currentSlide + 1);
+    });
+  }
+
+  // Welcome button
+  document.getElementById("enter-world")?.addEventListener("click", () => {
+    showSlide(1);
+  });
+
+  // Replay button
   document.getElementById("replay")?.addEventListener("click", () => {
     showSlide(0);
   });
 
   // Keyboard navigation
   document.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight") showSlide(current + 1);
-    if (event.key === "ArrowLeft") showSlide(current - 1);
+    const tag = event.target.tagName;
+
+    if (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "BUTTON" ||
+      tag === "IFRAME"
+    ) return;
+
+    if (event.key === "ArrowRight") {
+      showSlide(currentSlide + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      showSlide(currentSlide - 1);
+    }
   });
 
   // Touch swipe navigation
   let touchStartX = 0;
   let touchStartY = 0;
 
-  const deck = document.getElementById("deck");
+  if (deck) {
+    deck.addEventListener("touchstart", (event) => {
+      if (event.touches.length !== 1) return;
 
-  deck?.addEventListener("touchstart", (event) => {
-    touchStartX = event.changedTouches[0].clientX;
-    touchStartY = event.changedTouches[0].clientY;
-  }, { passive: true });
+      const target = event.target;
 
-  deck?.addEventListener("touchend", (event) => {
-    const deltaX = event.changedTouches[0].clientX - touchStartX;
-    const deltaY = event.changedTouches[0].clientY - touchStartY;
+      if (
+        target.closest("button, input, textarea, iframe, form")
+      ) return;
 
-    if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
-      showSlide(current + (deltaX < 0 ? 1 : -1));
-    }
-  }, { passive: true });
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
 
-  // -----------------------------
-  // KINDER JOY REVEAL
-  // -----------------------------
+    deck.addEventListener("touchend", (event) => {
+      if (!touchStartX && !touchStartY) return;
 
-  const kinder = document.getElementById("kinder");
-  const kinderHint = document.getElementById("kinder-hint");
+      const touchEndX = event.changedTouches[0].clientX;
+      const touchEndY = event.changedTouches[0].clientY;
+
+      const differenceX = touchEndX - touchStartX;
+      const differenceY = touchEndY - touchStartY;
+
+      // Only treat a clear horizontal movement as a swipe
+      if (
+        Math.abs(differenceX) > 65 &&
+        Math.abs(differenceX) > Math.abs(differenceY) * 1.3
+      ) {
+        if (differenceX < 0) {
+          showSlide(currentSlide + 1);
+        } else {
+          showSlide(currentSlide - 1);
+        }
+      }
+
+      touchStartX = 0;
+      touchStartY = 0;
+    }, { passive: true });
+  }
+
+  // -----------------------------------------
+  // KINDER JOY MESSAGE
+  // -----------------------------------------
+
+  const kinderButton = document.getElementById("kinder-button");
   const kinderMessage = document.getElementById("kinder-message");
+  const kinderHint = document.getElementById("kinder-hint");
 
-  kinder?.addEventListener("click", () => {
-    const opened = kinder.classList.toggle("opened");
+  kinderButton?.addEventListener("click", () => {
+    if (!kinderMessage) return;
+
+    kinderMessage.hidden = false;
+    kinderMessage.classList.add("revealed");
+
+    kinderButton.textContent = "A little message for you ♡";
+    kinderButton.disabled = true;
 
     if (kinderHint) {
-      kinderHint.textContent = opened
-        ? "A little surprise, just for you ✨"
-        : "Tap to open your little surprise";
-    }
-
-    if (kinderMessage) {
-      kinderMessage.classList.toggle("show", opened);
+      kinderHint.textContent = "Some surprises are sweeter when shared.";
     }
   });
 
-  // -----------------------------
-  // RASMALAI REVEAL
-  // -----------------------------
-
-  const rasmalai = document.getElementById("rasmalai");
-  const rasmalaiHint = document.getElementById("rasmalai-hint");
-  const rasmalaiMessage = document.getElementById("rasmalai-message");
-
-  rasmalai?.addEventListener("click", () => {
-    const revealed = rasmalai.classList.toggle("revealed");
-
-    if (rasmalaiHint) {
-      rasmalaiHint.textContent = revealed
-        ? "A sweet little wish for you ✨"
-        : "Tap for something sweet";
-    }
-
-    if (rasmalaiMessage) {
-      rasmalaiMessage.classList.toggle("show", revealed);
-    }
-  });
-
-  // -----------------------------
+  // -----------------------------------------
   // VINYL PLAYER
-  // -----------------------------
+  // -----------------------------------------
 
-  const vinyl = document.getElementById("vinyl");
-  const playRecord = document.getElementById("play-record");
+  const playButton = document.getElementById("play-record");
+  const playIcon = document.getElementById("play-icon");
+  const playLabel = document.getElementById("play-label");
   const youtubePlayer = document.getElementById("youtube-player");
 
-  let musicPlaying = false;
+  function updatePlayerButton() {
+    if (playIcon) {
+      playIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+    }
 
-  function sendYouTubeCommand(command) {
-    if (!youtubePlayer?.contentWindow) return;
+    if (playLabel) {
+      playLabel.textContent = isPlaying ? "Pause the song" : "Play the song";
+    }
 
-    youtubePlayer.contentWindow.postMessage(
+    if (playButton) {
+      playButton.setAttribute(
+        "aria-label",
+        isPlaying ? "Pause the song" : "Play the song"
+      );
+    }
+  }
+
+  playButton?.addEventListener("click", () => {
+    if (!youtubePlayer) return;
+
+    const command = isPlaying ? "pauseVideo" : "playVideo";
+
+    youtubePlayer.contentWindow?.postMessage(
       JSON.stringify({
         event: "command",
         func: command,
@@ -148,90 +225,119 @@
       }),
       "*"
     );
-  }
 
-  playRecord?.addEventListener("click", () => {
-    musicPlaying = !musicPlaying;
+    isPlaying = !isPlaying;
+    updatePlayerButton();
+  });
 
-    if (musicPlaying) {
-      vinyl?.classList.add("spinning");
-      playRecord.textContent = "Ⅱ";
-      playRecord.setAttribute("aria-label", "Pause music");
-      sendYouTubeCommand("playVideo");
-    } else {
-      vinyl?.classList.remove("spinning");
-      playRecord.textContent = "▶";
-      playRecord.setAttribute("aria-label", "Play music");
-      sendYouTubeCommand("pauseVideo");
+  // -----------------------------------------
+  // RASMALAI MESSAGE
+  // -----------------------------------------
+
+  const rasmalaiButton = document.getElementById("rasmalai-button");
+  const rasmalaiMessage = document.getElementById("rasmalai-message");
+
+  rasmalaiButton?.addEventListener("click", () => {
+    if (!rasmalaiMessage) return;
+
+    rasmalaiMessage.hidden = false;
+    rasmalaiMessage.classList.add("revealed");
+
+    rasmalaiButton.textContent = "Message revealed ♡";
+    rasmalaiButton.disabled = true;
+  });
+
+  // -----------------------------------------
+  // MOUNTAIN REVEAL
+  // -----------------------------------------
+
+  const mountainButton = document.getElementById("mountain-button");
+  const mountainSlide = document.getElementById("slide-5");
+  const mountainMessage = document.getElementById("mountain-message");
+
+  mountainButton?.addEventListener("click", () => {
+    if (!mountainSlide) return;
+
+    mountainSlide.classList.add("opened");
+
+    mountainButton.disabled = true;
+    mountainButton.textContent = "A little moment for you ♡";
+
+    if (mountainMessage) {
+      mountainMessage.hidden = false;
+    }
+
+    const leftShutter = mountainSlide.querySelector(".mountain-shutter-left");
+    const rightShutter = mountainSlide.querySelector(".mountain-shutter-right");
+
+    // The shutters move in, then slide away to reveal the mountain.
+    if (leftShutter && rightShutter) {
+      leftShutter.style.transform = "translateX(0)";
+      rightShutter.style.transform = "translateX(0)";
+
+      window.setTimeout(() => {
+        leftShutter.style.transform = "translateX(-105%)";
+        rightShutter.style.transform = "translateX(105%)";
+      }, 1200);
     }
   });
 
-  // -----------------------------
-  // MOUNTAIN REVEAL
-  // -----------------------------
-
-  const mountainReveal = document.getElementById("mountain-reveal");
-  const mountainButton = document.getElementById("mountain-button");
-
-  mountainButton?.addEventListener("click", () => {
-    mountainReveal?.classList.add("opened");
-    mountainButton.textContent = "A little wish for you ✨";
-    mountainButton.disabled = true;
-  });
-
-  // -----------------------------
+  // -----------------------------------------
   // SECRET CODE
-  // -----------------------------
+  // -----------------------------------------
 
-  const secretCode = document.getElementById("secret-code");
+  const secretForm = document.getElementById("secret-form");
+  const secretInput = document.getElementById("secret-code");
   const unlockButton = document.getElementById("unlock-button");
   const codeFeedback = document.getElementById("code-feedback");
   const secretMessage = document.getElementById("secret-message");
 
-  // Change this code before sharing the website if you want.
-  const correctCode = "MAHI2026";
+  secretForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  function unlockSecret() {
-    const enteredCode = secretCode?.value.trim().toUpperCase();
+    const enteredCode = secretInput?.value.trim().toUpperCase();
 
-    if (!enteredCode) {
-      if (codeFeedback) {
-        codeFeedback.textContent = "Enter the secret code first. ✨";
-      }
-      return;
-    }
-
-    if (enteredCode === correctCode) {
-      if (codeFeedback) {
-        codeFeedback.textContent = "You found it! 💛";
+    if (enteredCode === "MAHI2026") {
+      if (secretMessage) {
+        secretMessage.hidden = false;
+        secretMessage.classList.add("revealed");
       }
 
-      secretMessage?.classList.add("show");
+      if (codeFeedback) {
+        codeFeedback.textContent = "You found it. This one's just for you. ♡";
+        codeFeedback.classList.add("success");
+      }
 
-      if (secretCode) secretCode.disabled = true;
-      if (unlockButton) unlockButton.disabled = true;
+      if (secretInput) {
+        secretInput.disabled = true;
+      }
+
+      if (unlockButton) {
+        unlockButton.textContent = "Unlocked ♡";
+        unlockButton.disabled = true;
+      }
     } else {
       if (codeFeedback) {
-        codeFeedback.textContent = "Hmm... that's not the code. Try again!";
+        codeFeedback.textContent = "Not quite! Take another guess.";
+        codeFeedback.classList.remove("success");
       }
 
-      if (secretCode) {
-        secretCode.value = "";
-        secretCode.focus();
+      if (secretInput) {
+        secretInput.focus();
+        secretInput.select();
       }
     }
-  }
-
-  unlockButton?.addEventListener("click", unlockSecret);
-
-  secretCode?.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") unlockSecret();
   });
 
-  // -----------------------------
-  // INITIAL STATE
-  // -----------------------------
+  // -----------------------------------------
+  // INITIAL SETUP
+  // -----------------------------------------
+
+  slides.forEach((slide, i) => {
+    slide.setAttribute("aria-hidden", String(i !== 0));
+  });
 
   showSlide(0);
+  updatePlayerButton();
 
 })();
